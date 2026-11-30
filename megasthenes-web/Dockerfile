@@ -7,7 +7,7 @@ WORKDIR /app
 COPY package.json bun.lock .npmrc ./
 
 # Install dependencies (pulls @nilenso/megasthenes from JSR)
-RUN bun install
+RUN bun install --frozen-lockfile
 
 # Copy source files
 COPY src ./src
@@ -24,8 +24,9 @@ FROM oven/bun:1-alpine
 
 WORKDIR /app
 
+# Require the patched OpenSSH version so CI cannot reuse the old apk layer.
 # Install git and download litem8 static binary from GitHub (arch-aware)
-RUN apk add --no-cache git openssh-client curl ripgrep fd && \
+RUN apk add --no-cache git 'openssh-client>=10.0_p1-r11' curl ripgrep fd && \
     ARCH=$(uname -m) && \
     case "$ARCH" in \
       x86_64)  LITEM8_ARCH="x86_64" ;; \
