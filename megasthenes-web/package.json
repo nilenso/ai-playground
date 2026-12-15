@@ -40,6 +40,7 @@
 		"@aws-sdk/xml-builder": "3.972.43",
 		"@grpc/grpc-js": "1.14.7",
 		"ajv": "8.20.0",
+		"basic-ftp": "6.2.6",
 		"fast-uri": "3.1.9",
 		"gaxios": "7.3.1",
 		"ip-address": "10.7.6",
