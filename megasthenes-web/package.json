@@ -25,11 +25,11 @@
 		"@logtape/hono": "^2.0.4",
 		"@logtape/logtape": "^2.0.4",
 		"@opentelemetry/api": "^1.9.0",
-		"@opentelemetry/exporter-trace-otlp-proto": "^0.213.0",
-		"@opentelemetry/sdk-node": "^0.213.0",
+		"@opentelemetry/exporter-trace-otlp-proto": "0.220.0",
+		"@opentelemetry/sdk-node": "0.220.0",
 		"@nilenso/megasthenes": "npm:@jsr/nilenso__megasthenes@0.1.0",
 		"highlight.js": "^11.11.1",
-		"hono": "^4.7.10",
+		"hono": "4.13.18",
 		"marked": "^17.0.1",
 		"marked-highlight": "^2.2.3",
 		"react": "^19.1.0",
@@ -37,10 +37,13 @@
 		"react-markdown": "^10.1.0"
 	},
 	"overrides": {
+		"@aws-sdk/xml-builder": "3.972.43",
 		"@grpc/grpc-js": "1.14.7",
-		"brace-expansion": "2.1.8",
-		"cross-spawn": "7.1.2",
+		"ajv": "8.20.0",
 		"fast-uri": "3.1.9",
+		"gaxios": "7.3.1",
+		"ip-address": "10.7.6",
+		"protobufjs": "7.6.6",
 		"undici": "7.30.5",
 		"ws": "8.23.2"
 	}
