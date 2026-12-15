@@ -69,6 +69,19 @@ services:
 
 The app will only start after migrations complete successfully.
 
+## Container security updates
+
+`bun.lock` is the lockfile used by the Docker build. The dependency overrides
+keep scan fixes within the versions supported by their callers. In particular,
+`gaxios` no longer pulls in `glob` or `minimatch`, and the AWS SDK XML builder
+no longer pulls in `fast-xml-parser`.
+
+The runtime stage requires patched Alpine package versions for BusyBox,
+OpenSSL, zlib and the OpenSSH client. When changing these floors, check that
+both the amd64 and arm64 package indexes for the Bun base's Alpine release
+contain the updates. Verify the installed packages in a fresh image; an updated
+Dockerfile does not change an already running container.
+
 ## Session Visualizer
 
 A tool for visualizing megasthenes sessions stored in the SQLite database.

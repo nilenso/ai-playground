@@ -24,9 +24,11 @@ FROM oven/bun:1-alpine
 
 WORKDIR /app
 
-# Require the patched OpenSSH version so CI cannot reuse the old apk layer.
-# Install git and download litem8 static binary from GitHub (arch-aware)
-RUN apk add --no-cache git 'openssh-client>=10.0_p1-r11' curl ripgrep fd && \
+# Require patched versions even if the Bun base image still ships older packages.
+# Install git and download litem8 static binary from GitHub (arch-aware).
+RUN apk add --no-cache git 'openssh-client>=10.0_p1-r11' curl ripgrep fd \
+      'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
+      'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' 'zlib>=1.4-r0' && \
     ARCH=$(uname -m) && \
     case "$ARCH" in \
       x86_64)  LITEM8_ARCH="x86_64" ;; \
